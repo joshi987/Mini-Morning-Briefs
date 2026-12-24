@@ -34,9 +34,9 @@ async function bootstrap() {
     }),
   );
 
-  const port = Number(process.env.API_PORT ?? 3001);
-  await app.listen(port);
-  console.log(`Mini Morning Brief API listening on http://localhost:${port}`);
+  const port = Number(process.env.PORT ?? process.env.API_PORT ?? 3001);
+  await app.listen(port, '0.0.0.0');
+  console.log(`Mini Morning Brief API listening on port ${port}`);
 }
 
 bootstrap();

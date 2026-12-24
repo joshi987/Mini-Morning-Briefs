@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BriefCard } from '@/components/BriefCard';
+import { LoadingSpinner } from '@/components/LoadingSpinner';
 import { getBrief } from '@/lib/api';
 import { formatDisplayDate } from '@/lib/format';
 import type { BriefResponse } from '@/types/brief';
@@ -36,7 +37,20 @@ export default function BriefPage() {
   }, []);
 
   if (loading) {
-    return <p className="text-sm text-slate-500">Loading morning brief...</p>;
+    return (
+      <div className="space-y-5">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Morning Brief</h1>
+          <p className="mt-0.5 text-sm text-slate-500">
+            Fact-only end-of-day summary for your watchlist.
+          </p>
+        </div>
+        <LoadingSpinner
+          title="Loading morning brief..."
+          subtitle="Calculating prices, changes, and flags from the latest data"
+        />
+      </div>
+    );
   }
 
   if (error) {
